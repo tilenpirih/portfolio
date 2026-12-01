@@ -9,7 +9,6 @@ export interface ProjectData {
   githubUrl?: string
   shortText: string
   image: string
-  lazyImage: string
   description: string
   technologies: Technology[]
   videoId?: string

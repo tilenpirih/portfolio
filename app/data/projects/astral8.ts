@@ -10,7 +10,6 @@ export default {
   shortText: 'All-in-one emergency management platform for fire departments.',
   websiteUrl: 'https://astral8.io/',
   image: '/img/astral8.webp',
-  lazyImage: '/img/lazy/astral8.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

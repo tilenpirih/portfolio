@@ -15,7 +15,7 @@ const { project } = defineProps<{ project: ProjectData }>()
         <v-col cols="12" md="6" lg="6" class="flex items-center">
           <div style="width: 100%;">
             <div class="text-h3 lg:text-h2 text-primary text-center">
-              <animate-in as="h1" preset="fade-down">
+              <animate-in as="h1" preset="fade-down" immediate>
                 {{ project.title }}
               </animate-in>
               <!-- The href goes on the v-btn, not on a <nuxt-link> wrapped around
@@ -23,7 +23,7 @@ const { project } = defineProps<{ project: ProjectData }>()
                    ("link, button, Visit webpage" to a screen reader), and the outer
                    <a> collapses to a zero-size touch target. -->
               <div class="flex flex-wrap gap-3 justify-center mt-3">
-                <animate-in v-if="project.websiteUrl" preset="fade-up" :delay="0.1" as-child>
+                <animate-in v-if="project.websiteUrl" preset="fade-up" :delay="0.1" immediate as-child>
                   <v-btn
                     variant="outlined"
                     class="rounded-full"
@@ -35,7 +35,7 @@ const { project } = defineProps<{ project: ProjectData }>()
                     Visit webpage
                   </v-btn>
                 </animate-in>
-                <animate-in v-if="project.githubUrl" preset="fade-up" :delay="0.1" as-child>
+                <animate-in v-if="project.githubUrl" preset="fade-up" :delay="0.1" immediate as-child>
                   <v-btn
                     variant="outlined"
                     class="rounded-full"
@@ -51,7 +51,8 @@ const { project } = defineProps<{ project: ProjectData }>()
             </div>
           </div>
         </v-col>
-        <animate-in preset="flip-up" as-child>
+        <!-- The LCP element: transform-only, see .animateIn--slide-left. -->
+        <animate-in preset="slide-left" immediate as-child>
           <v-col cols="12" md="6" class="flex justify-center">
             <nuxt-img
               :src="project.image"
@@ -59,6 +60,7 @@ const { project } = defineProps<{ project: ProjectData }>()
               :width="600"
               :height="338"
               sizes="xs:100vw sm:600px"
+              :preload="{ fetchPriority: 'high' }"
               fetchpriority="high"
               class="w-full max-w-600px h-auto rounded-lg border-4 border-solid border-primary"
             />

@@ -36,7 +36,9 @@ function onTabClick(to: string) {
 
 function isActive(to: string) {
   const target = router.resolve(to)
-  return target.hash ? false : route.path.startsWith(target.path)
+  return target.hash
+    ? false
+    : route.path.startsWith(target.path)
 }
 </script>
 

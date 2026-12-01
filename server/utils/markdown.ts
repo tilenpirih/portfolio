@@ -12,13 +12,24 @@ import { createHighlighter } from 'shiki'
 // Explicit list instead of shiki's full bundle: it loads a grammar per language
 // on demand, so an unlisted one would throw at render time. Add the language
 // here when a post starts using a new fence.
-const LANGS = ['ts', 'js', 'vue', 'json', 'bash', 'diff', 'php', 'html']
+const LANGS = [
+  'ts',
+  'js',
+  'vue',
+  'json',
+  'bash',
+  'diff',
+  'php',
+  'html',
+]
 
 // Dual theme. `defaultColor: false` emits both palettes as CSS variables on
 // every token instead of baking one in, which is what lets the theme toggle
 // re-colour code without re-rendering it — see the .shiki rules in
 // app/pages/blog/[...slug].vue.
-const THEMES = { light: 'github-light', dark: 'github-dark' }
+// github-dark's comment grey (#6A737D) fails AA contrast on our dark code
+// background; the -default variant's (#8B949E) passes.
+const THEMES = { light: 'github-light', dark: 'github-dark-default' }
 
 export interface TocEntry {
   id: string
@@ -38,13 +49,18 @@ export interface RenderedPost {
 let instance: Promise<MarkdownIt> | undefined
 
 function markdown() {
-  instance ??= createHighlighter({ themes: Object.values(THEMES), langs: LANGS })
+  instance ??= createHighlighter({
+    themes: Object.values(THEMES),
+    langs: LANGS,
+  })
     .then(shiki => new MarkdownIt({
       html: true,
       linkify: true,
       breaks: false,
       highlight: (code, lang) => shiki.codeToHtml(code, {
-        lang: LANGS.includes(lang) ? lang : 'text',
+        lang: LANGS.includes(lang)
+          ? lang
+          : 'text',
         themes: THEMES,
         defaultColor: false,
       }),
@@ -76,7 +92,11 @@ export async function renderMarkdown(source: string): Promise<RenderedPost> {
     while (used.has(id)) id += '-x'
     used.add(id)
     token.attrSet('id', id)
-    toc.push({ id, text: text.replace(/`/g, ''), level: Number(token.tag.slice(1)) })
+    toc.push({
+      id,
+      text: text.replace(/`/g, ''),
+      level: Number(token.tag.slice(1)),
+    })
   })
 
   return {

@@ -7,7 +7,6 @@ export default {
   This project gave me hands-on experience with embeddings, semantic search, and integrating large language models with retrieval pipelines.`,
   shortText: 'Custom AI chatbot built in Python using a vector database and Gemini API.',
   image: '/img/chatbot.webp',
-  lazyImage: '/img/lazy/chatbot.webp',
   technologies: [
     {
       icon: '/img/technologies/python.svg',

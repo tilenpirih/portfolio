@@ -12,10 +12,14 @@ export default antfu({
   files: ['**/*.vue'],
   rules: {
     'vue/operator-linebreak': ['error', 'before'],
-    'vue/component-name-in-template-casing': ['error', 'kebab-case', {
-      registeredComponentsOnly: false,
-      ignores: [],
-    }],
+    'vue/component-name-in-template-casing': [
+      'error',
+      'kebab-case',
+      {
+        registeredComponentsOnly: false,
+        ignores: [],
+      },
+    ],
   },
 }, {
   rules: {
@@ -27,7 +31,10 @@ export default antfu({
     'style/arrow-parens': 'off',
     'unused-imports/no-unused-vars': 'warn',
     'node/prefer-global/process': 'off',
-    'regexp/no-unused-capturing-group': ['error', { fixable: true }],
+    'regexp/no-unused-capturing-group': [
+      'error',
+      { fixable: true },
+    ],
     // Wants `trustPolicy: no-downgrade` in pnpm-workspace.yaml, which rejects
     // chokidar@4.0.3 (transitive, via @netlify/blobs) and blocks pnpm install.
     'pnpm/yaml-enforce-settings': 'off',

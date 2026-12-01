@@ -5,11 +5,13 @@ import bgEraser from '~/data/projects/bgEraser'
 import chatbot from '~/data/projects/chatbot'
 import dvs from '~/data/projects/dvs'
 import globalEstApplication from '~/data/projects/globalEstApplication'
-import kkKrkaImageGenerator from '~/data/projects/kkKrkaImageGenerator'
+import kova from '~/data/projects/kova'
 import oksVolunteer from '~/data/projects/oksVolunteer'
 import ventic from '~/data/projects/ventic'
 
+// Eight, to match revealAt below. The rest are on /projects.
 const projects = [
+  kova,
   ventic,
   astral8,
   chatbot,
@@ -17,7 +19,6 @@ const projects = [
   dvs,
   bgEraser,
   globalEstApplication,
-  kkKrkaImageGenerator,
 ]
 
 const revealAt = [

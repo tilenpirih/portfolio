@@ -29,7 +29,6 @@ export default defineNuxtConfig({
   modules: [
     '@unocss/nuxt',
     'vuetify-nuxt-module',
-    'motion-v/nuxt',
     'nuxt-particles',
     '@nuxt/image',
     '@nuxt/fonts',
@@ -39,8 +38,8 @@ export default defineNuxtConfig({
   // Deployment is a bare `node server/index.mjs` behind an nginx ingress, and
   // ingress-nginx has gzip off by default — so nothing compressed the 1MB of
   // JS/CSS we were shipping. This precompresses it at build time (no request-
-  // time CPU cost); server/plugins/compression.ts covers the SSR HTML, which
-  // isn't a static asset and so can't be precompressed.
+  // time CPU cost). The SSR HTML can't be precompressed; nothing in this app
+  // compresses it, but prod serves it brotli'd from upstream (checked 2026-12-01).
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
   },
@@ -50,7 +49,9 @@ export default defineNuxtConfig({
     // re-downloaded every image. The transform params are in the URL, but the
     // *source* filename is not — replacing public/img/x.webp in place while
     // keeping the name will serve stale images for a year. Rename on change.
-    '/_ipx/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    '/_ipx/**': {
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+    },
   },
 
   // Defaults to 'full', which pulls in every tsparticles shape, plugin and
@@ -87,6 +88,11 @@ export default defineNuxtConfig({
   vuetify: {
     moduleOptions: {
       styles: { configFile: 'app/assets/css/settings.scss' },
+      // Since rc.7 the module puts its own `@layer vuetify-*;` statement first
+      // in <head>. The first declaration fixes layer order, so that would push
+      // `app` and the uno-* layers after all of Vuetify's. layers.css already
+      // declares the full order, first in the one stylesheet.
+      cascadeLayers: false,
     },
     vuetifyOptions: vuetifyConfig,
   },
@@ -94,11 +100,19 @@ export default defineNuxtConfig({
   // they would trump both Vuetify's component CSS and the UnoCSS utilities.
   // (It also doesn't work here: Nuxt only inlines component-attributed CSS, and
   // Vuetify's and UnoCSS's arrive as global stylesheets.)
-  // The stylesheet still gets inlined — whole, order intact — by
-  // server/plugins/inline-css.ts, which is what keeps first paint from waiting
-  // a full round trip on a render-blocking <link>.
+  // Inlining the whole stylesheet ourselves (a render:html plugin) was measured
+  // on Nuxt 4.7 (2026-12-01): one round trip better FCP, but ~20kB more HTML on
+  // every page made LCP and the score worse, and the CSS stopped caching across
+  // pages. So it stays one cached <link>.
   features: {
     inlineStyles: false,
+  },
+
+  experimental: {
+    // Nuxt 4.7: the server builds its route matcher once, not per request, and
+    // 404s unknown paths before rendering. Breaks only router.addRoute() or a
+    // root catch-all page, and we have neither.
+    staticRoutes: true,
   },
 
   vite: {

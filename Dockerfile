@@ -1,10 +1,10 @@
 # Use Node.js base image
-FROM node:24.6.0-alpine AS base
+FROM node:26-alpine AS base
 
 WORKDIR /usr/src/app
 
-# Install pnpm globally
-RUN npm install -g pnpm
+# Node 25+ no longer bundles corepack; it installs the pnpm pinned in package.json
+RUN npm i -g corepack && corepack enable
 
 FROM base AS build
 

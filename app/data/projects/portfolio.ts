@@ -6,7 +6,6 @@ export default {
   shortText: 'Open-source portfolio template you can use for your own projects.',
   githubUrl: 'https://github.com/tilenpirih/portfolio',
   image: '/img/portfolio.webp',
-  lazyImage: '/img/lazy/portfolio.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

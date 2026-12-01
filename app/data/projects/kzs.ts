@@ -6,7 +6,6 @@ export default {
   shortText: 'Contributed to the new website for the Slovenian Basketball Federation in collaboration with Onixweb.',
   websiteUrl: 'https://kzs.si',
   image: '/img/kzs.webp',
-  lazyImage: '/img/lazy/kzs.webp',
   technologies: [
     {
       icon: '/img/technologies/vue.svg',

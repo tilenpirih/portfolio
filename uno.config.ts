@@ -49,7 +49,9 @@ export default defineConfig({
     }),
   ],
   outputToCssLayers: {
-    cssLayerName: layer => layer === 'properties' ? null : `uno-${layer}`,
+    cssLayerName: layer => layer === 'properties'
+      ? null
+      : `uno-${layer}`,
   },
   variants: createThemeVariants(['light', 'dark']),
   theme: {
@@ -67,8 +69,11 @@ export default defineConfig({
     ] as [string, Record<string, string>]),
     // Vuetify's text-opacity utilities. The --v-*-opacity vars come from the
     // theme composable at runtime, so these still follow light/dark.
-    [/^text-(high-emphasis|medium-emphasis|disabled)$/, ([, name]) => ({
-      color: `rgba(var(--v-theme-on-background), var(--v-${name}-opacity))`,
-    })],
+    [
+      /^text-(high-emphasis|medium-emphasis|disabled)$/,
+      ([, name]) => ({
+        color: `rgba(var(--v-theme-on-background), var(--v-${name}-opacity))`,
+      }),
+    ],
   ],
 })

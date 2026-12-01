@@ -5,10 +5,14 @@ import { findPost } from '~/data/blog'
 // Without this, Vue reuses one component instance across every /blog/** path —
 // same route record — so setup never re-runs and the next post would render
 // the previous one's content.
-definePageMeta({ key: route => route.fullPath })
+definePageMeta({
+  key: route => route.fullPath,
+})
 
 const route = useRoute()
-const slug = (Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug])
+const slug = (Array.isArray(route.params.slug)
+  ? route.params.slug
+  : [route.params.slug])
   .filter(Boolean)
   .join('/')
 

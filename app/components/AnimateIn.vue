@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Comment } from 'vue'
+
 type Preset = 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'flip-up' | 'slide-left'
 
 const {
@@ -17,58 +19,51 @@ const {
   /** Animate the slotted element itself instead of wrapping it in a div.
       Needed where a wrapper would break layout, e.g. a v-col inside a v-row. */
   asChild?: boolean
-  /** Animate on load in CSS instead of on scroll in JS. Use this for anything
-      above the fold. motion-v server-renders its `initial` state, so a JS-driven
-      element ships as opacity:0 and stays invisible until the bundle has loaded
-      and hydrated — which pins FCP and LCP to the whole bundle. A CSS animation
-      starts as soon as the stylesheet parses. Nothing above the fold wants a
-      scroll trigger anyway: it's already in view. */
+  /** Animate on load instead of when scrolled into view. Use this for anything
+      above the fold: a scroll-triggered element ships paused at its first
+      keyframe (invisible) and only starts once the page has hydrated and the
+      observer has fired — which pins FCP and LCP to the whole bundle. */
   immediate?: boolean
 }>()
 
-// Named after the direction the element travels *toward*, matching the AOS
-// names these replaced, so `fade-up` starts low and rises. Keep in sync with the
-// @keyframes below, which are the same five presets for the `immediate` path.
-const presets: Record<Preset, Record<string, number>> = {
-  'fade-up': { opacity: 0, y: 40 },
-  'fade-down': { opacity: 0, y: -40 },
-  'fade-left': { opacity: 0, x: 40 },
-  'fade-right': { opacity: 0, x: -40 },
-  'flip-up': { opacity: 0, rotateX: -50, transformPerspective: 1000 },
-  // No opacity on purpose — see the .animateIn--slide-left note below.
-  'slide-left': { x: 40 },
-}
+const slots = useSlots()
+// Dev keeps template comments, so skip any that precede the real child.
+const child = () => slots.default?.().find(v => v.type !== Comment)
+
+const root = useTemplateRef('root')
+const inView = useInView(() => root.value)
+// Both paths are the same CSS animation; scroll-triggered ones are just held
+// paused (on the `from` keyframe, via fill-mode) until they come into view.
+const bind = computed(() => ({
+  class: [
+    'animateIn',
+    `animateIn--${preset}`,
+    { 'animateIn--waiting': !immediate && !inView.value },
+  ],
+  style: delay
+    ? { animationDelay: `${delay}s` }
+    : undefined,
+}))
 </script>
 
 <template>
-  <component
-    :is="as"
-    v-if="immediate"
-    class="animateIn"
-    :class="`animateIn--${preset}`"
-    :style="{ animationDelay: delay ? `${delay}s` : undefined }"
-  >
+  <!-- <component :is> given a vnode clones it with these props merged in. -->
+  <component :is="child()" v-if="asChild" ref="root" v-bind="bind" />
+  <component :is="as" v-else ref="root" v-bind="bind">
     <slot />
   </component>
-
-  <motion
-    v-else
-    :as="as"
-    :as-child="asChild"
-    :initial="presets[preset]"
-    :while-in-view="{ opacity: 1, x: 0, y: 0, rotateX: 0 }"
-    :in-view-options="{ once: true, amount: 0.2 }"
-    :transition="{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }"
-  >
-    <slot />
-  </motion>
 </template>
 
 <style scoped lang="scss">
+/* Named after the direction the element travels *toward*, so `fade-up` starts
+   low and rises. */
 .animateIn {
   animation-duration: 0.6s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-fill-mode: both;
+}
+.animateIn--waiting {
+  animation-play-state: paused;
 }
 
 .animateIn--fade-up {
@@ -130,8 +125,6 @@ const presets: Record<Preset, Record<string, number>> = {
   }
 }
 
-/* motion-config reduced-motion="user" covers the motion-v path; this is the
-   same courtesy for the CSS one. */
 @media (prefers-reduced-motion: reduce) {
   .animateIn {
     animation: none;

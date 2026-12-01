@@ -6,7 +6,9 @@ const theme = useTheme()
 const cookie = useThemeCookie()
 
 function switchTheme() {
-  const next = theme.name.value === 'light' ? 'dark' : 'light'
+  const next = theme.name.value === 'light'
+    ? 'dark'
+    : 'light'
   theme.change(next)
   // plugins/theme.ts reads this back during SSR on the next visit.
   cookie.value = next

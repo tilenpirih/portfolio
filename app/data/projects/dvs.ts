@@ -9,7 +9,6 @@ export default {
   shortText: 'Official website for Društvo vzdrževalcev Slovenije.',
   websiteUrl: 'https://www.drustvo-dvs.si/',
   image: '/img/dvs.webp',
-  lazyImage: '/img/lazy/dvs.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

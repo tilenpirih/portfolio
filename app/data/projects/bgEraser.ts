@@ -6,7 +6,6 @@ export default {
   shortText: 'Instantly remove image backgrounds for free, directly in your browser.',
   websiteUrl: 'https://bg-eraser.com/',
   image: '/img/bg_eraser.webp',
-  lazyImage: '/img/lazy/bg_eraser.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

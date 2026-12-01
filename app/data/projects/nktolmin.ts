@@ -6,7 +6,6 @@ export default {
   shortText: 'Revamped the website of my local football club with automated data integration.',
   githubUrl: 'https://github.com/tilenpirih?tab=repositories&q=nk-tolmin&type=&language=&sort=',
   image: '/img/nktolmin.webp',
-  lazyImage: '/img/lazy/nktolmin.webp',
   technologies: [
     {
       icon: '/img/technologies/vue.svg',

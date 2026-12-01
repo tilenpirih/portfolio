@@ -9,3 +9,9 @@ packages:
 
 patchedDependencies:
   nuxt-particles@0.3.0: patches/nuxt-particles@0.3.0.patch
+
+allowBuilds:
+  '@parcel/watcher': true
+  # Its install script only prints a "thanks for installing" banner.
+  '@tsparticles/engine': false
+  esbuild: true

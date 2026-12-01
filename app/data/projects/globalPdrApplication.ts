@@ -6,7 +6,6 @@ export default {
   shortText: 'Mobile-friendly app for logging, tracking, and managing vehicle repairs.',
   image: '/img/globalPDR.webp',
   websiteUrl: 'https://globalpdr.org',
-  lazyImage: '/img/lazy/globalPDR.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

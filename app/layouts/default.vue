@@ -5,7 +5,10 @@ const route = useRoute()
 useHead({
   title: 'Tilen Pirih - Fullstack developer',
   link: [
-    { rel: 'canonical', href: computed(() => `${siteUrl}${route.path}`) },
+    {
+      rel: 'canonical',
+      href: computed(() => `${siteUrl}${route.path}`),
+    },
   ],
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -17,25 +20,26 @@ useHead({
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:alt', content: 'Tilen Pirih - Fullstack developer' },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: computed(() => `${siteUrl}${route.path}`) },
+    {
+      property: 'og:url',
+      content: computed(() => `${siteUrl}${route.path}`),
+    },
     { name: 'twitter:card', content: 'summary_large_image' },
   ],
 })
 </script>
 
 <template>
-  <motion-config reduced-motion="user">
-    <v-app class="bg-surface">
-      <!-- The navbar is fixed and sits first in the tab order, so without this a
-           keyboard user tabs through all of it on every page before the content. -->
-      <a href="#main" class="skip-link">Skip to main content</a>
-      <v-main id="main">
-        <navbar style="margin-bottom: 64px;" />
-        <slot />
-      </v-main>
-      <custom-footer />
-    </v-app>
-  </motion-config>
+  <v-app class="bg-surface">
+    <!-- The navbar is fixed and sits first in the tab order, so without this a
+         keyboard user tabs through all of it on every page before the content. -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <v-main id="main">
+      <navbar style="margin-bottom: 64px;" />
+      <slot />
+    </v-main>
+    <custom-footer />
+  </v-app>
 </template>
 
 <style scoped lang="scss">

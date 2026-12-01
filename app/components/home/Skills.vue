@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useInView } from 'motion-v'
-
 const skills = [
   { name: 'Vue / Nuxt', level: 9 },
   { name: 'JS / TS', level: 9 },
@@ -14,8 +12,8 @@ const skills = [
 
 // Bars sit at 0 until scrolled to, then fill. v-progress-linear already
 // CSS-transitions its width, so changing the value is the whole animation.
-const list = useTemplateRef<HTMLElement>('list')
-const listInView = useInView(list, { once: true, amount: 0.2 })
+const list = useTemplateRef('list')
+const listInView = useInView(() => list.value)
 </script>
 
 <template>

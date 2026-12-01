@@ -9,7 +9,6 @@ export default {
   shortText: 'Volunteer management platform built with Vue and Laravel.',
   websiteUrl: 'https://prostovoljci.olympic.si/',
   image: '/img/oks-volunteer.webp',
-  lazyImage: '/img/lazy/oks-volunteer.webp',
   technologies: [
     {
       icon: '/img/technologies/vue.svg',

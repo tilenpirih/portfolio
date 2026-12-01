@@ -6,7 +6,6 @@ export default {
   shortText: 'Quickly generate and customize social media images with built-in background removal.',
   websiteUrl: 'https://globalpdr.org',
   image: '/img/krka_social.webp',
-  lazyImage: '/img/lazy/krka_social.webp',
   technologies: [
     {
       icon: '/img/technologies/nuxt.svg',

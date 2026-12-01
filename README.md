@@ -1,10 +1,12 @@
 # Tilen Pirih portfolio
 
-Welcome to my portfolio website built using Nuxt 3, vuetify and integration with EmailJS. You can check out a live preview [here](https://tilenpirih.com/).
+Welcome to my portfolio website built using Nuxt 4, Vuetify and integration with EmailJS. You can check out a live preview [here](https://tilenpirih.com/).
 
 Feel free to modify this template and use it for your own portfolio.
 
 ## Setup
+
+Needs Node 26 (`nvm use`) and pnpm through corepack (`npm i -g corepack && corepack enable`).
 
 1. Copy `.env.example` to `.env`.
 2. Install the required dependencies:
@@ -37,9 +39,9 @@ pnpm run preview
 
 ## Animation
 
-Scroll reveals go through `<animate-in>` ([app/components/AnimateIn.vue](app/components/AnimateIn.vue)), a thin
-wrapper over [motion-v](https://github.com/motiondivision/motion-vue). Pass a `preset`
-(`fade-up` / `fade-down` / `fade-left` / `fade-right` / `flip-up`) and an optional `delay` in
+Scroll reveals go through `<animate-in>` ([app/components/AnimateIn.vue](app/components/AnimateIn.vue)): CSS
+keyframes held paused until an IntersectionObserver sees the element, no animation library. Pass a `preset`
+(`fade-up` / `fade-down` / `fade-left` / `fade-right` / `flip-up` / `slide-left`) and an optional `delay` in
 seconds to stagger a list:
 
 ```vue
@@ -57,5 +59,5 @@ example a `v-col` that has to stay a direct child of its `v-row`:
 </animate-in>
 ```
 
-`<motion-config reduced-motion="user">` in the default layout means all of it honours
-`prefers-reduced-motion`.
+Add `immediate` to anything above the fold, so it animates on load instead of waiting for hydration, and use
+`slide-left` (transform only, no fade) on the page's LCP element. All of it honours `prefers-reduced-motion`.
